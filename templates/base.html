@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haris Portfolio</title>
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+      color: #eaeaea;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+ 
+    .navbar {
+      background: rgba(0, 0, 0, 0.85) !important;
+      backdrop-filter: blur(10px);
+    }
+    .navbar-brand {
+      color: #00bcd4 !important;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 1.3rem;
+    }
+    .nav-link {
+      color: #ccc !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #00bcd4 !important;
+      text-decoration: underline;
+    }
+
+    
+    section {
+      padding: 80px 0;
+      min-height: 80vh;
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      margin: 40px auto;
+      width: 90%;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    h1, h2, h3 {
+      color: #00bcd4;
+      font-weight: 700;
+    }
+
+    p, li {
+      color: #d8d8d8;
+      line-height: 1.6;
+    }
+
+ 
+    .btn-custom {
+      background: #00bcd4;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+    .btn-custom:hover {
+      background: #0097a7;
+      transform: scale(1.05);
+    }
+
+    
+    footer {
+      background: #0b171d;
+      color: #aaa;
+      padding: 20px 50px;
+      text-align: left;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+    footer p {
+      margin-bottom: 5px;
+    }
+    footer a {
+      color: #00bcd4;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">Haris Farooq</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'projects' %}">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div style="margin-top: 100px;">
+    {% block content %}{% endblock %}
+  </div>
+
+
+  <footer class="footer mt-auto py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center border-top pt-3">
+      <p class="mb-0 text-muted">
+        © {{ now|date:"Y" }} <strong>Haris Farooq</strong> — Built with <span style="color:#00bcd4;">Django</span> & <span style="color:#00bcd4;">Bootstrap</span>
+      </p>
+      <ul class="nav list-unstyled d-flex mb-0">
+        <li class="ms-3">
+          <a class="text-decoration-none text-info" href="https://www.linkedin.com/in/haris-farooq-1b2850297" target="_blank">
+            <i class="bi bi-linkedin"></i> LinkedIn
+          </a>
+        </li>
+        <li class="ms-3">
+          <a class="text-decoration-none text-info" href="mailto:iharis.farooq@gmail.com">
+            <i class="bi bi-envelope"></i> Email
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
