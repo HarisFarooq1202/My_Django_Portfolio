@@ -72,6 +72,22 @@
         "documentation": {}
     },
     {
+        "label": "send_mail",
+        "importPath": "django.core.mail",
+        "description": "django.core.mail",
+        "isExtraImport": true,
+        "detail": "django.core.mail",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
+        "documentation": {}
+    },
+    {
         "label": "os",
         "kind": 6,
         "isExtraImport": true,
@@ -136,7 +152,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def home(request):\n    return render(request, 'main/home.html')\ndef about(request):\n    return render(request, 'main/about.html')\ndef projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    return render(request, 'main/contact.html')",
+        "peekOfCode": "def home(request):\n    return render(request, 'main/home.html')\ndef about(request):\n    return render(request, 'main/about.html')\ndef projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)",
         "detail": "main.views",
         "documentation": {}
     },
@@ -145,7 +161,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def about(request):\n    return render(request, 'main/about.html')\ndef projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    return render(request, 'main/contact.html')",
+        "peekOfCode": "def about(request):\n    return render(request, 'main/about.html')\ndef projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)\n    print(\"this is view\")\n    return render(request, 'main/contact.html')",
         "detail": "main.views",
         "documentation": {}
     },
@@ -154,7 +170,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    return render(request, 'main/contact.html')",
+        "peekOfCode": "def projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)\n    print(\"this is view\")\n    return render(request, 'main/contact.html')\ndef contact_view(request):\n    print(\"calling this method for email\")",
         "detail": "main.views",
         "documentation": {}
     },
@@ -163,7 +179,16 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def contact(request):\n    return render(request, 'main/contact.html')",
+        "peekOfCode": "def contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)\n    print(\"this is view\")\n    return render(request, 'main/contact.html')\ndef contact_view(request):\n    print(\"calling this method for email\")\n    if request.method == \"POST\":\n        name = request.POST.get('name')",
+        "detail": "main.views",
+        "documentation": {}
+    },
+    {
+        "label": "contact_view",
+        "kind": 2,
+        "importPath": "main.views",
+        "description": "main.views",
+        "peekOfCode": "def contact_view(request):\n    print(\"calling this method for email\")\n    if request.method == \"POST\":\n        name = request.POST.get('name')\n        email = request.POST.get('email')\n        message = request.POST.get('message')\n        subject = f\"New Contact Message from {name}\"\n        body = f\"\"\"\n        You have received a new message from your portfolio contact form:\n        Name: {name}",
         "detail": "main.views",
         "documentation": {}
     },
@@ -316,7 +341,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "STATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / \"static\"]\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "peekOfCode": "STATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / \"static\"]\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\n# EMAIL SETTINGS\nEMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -325,7 +350,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "STATICFILES_DIRS = [BASE_DIR / \"static\"]\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "peekOfCode": "STATICFILES_DIRS = [BASE_DIR / \"static\"]\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\n# EMAIL SETTINGS\nEMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -334,7 +359,70 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\n# EMAIL SETTINGS\nEMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_BACKEND",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_HOST",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "EMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_PORT",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "EMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_USE_TLS",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "EMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_HOST_USER",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "EMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_HOST_PASSWORD",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "EMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_FROM_EMAIL",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "DEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
         "detail": "portfolio.settings",
         "documentation": {}
     },

@@ -2,23 +2,88 @@
 {% block content %}
 <section>
   <div class="container contact-section">
-    <h2 class="text-center mb-5">Contact Me</h2>
-    <form method="post">
+    <h2 class="text-center mb-5 fw-bold">Contact Me</h2>
+
+    <!-- Stylish Success or Error Alert -->
+    {% if success %}
+      <div id="alertBox" class="alert alert-success custom-alert text-center shadow-lg rounded-3" role="alert">
+        ✅ Your message has been sent successfully! Thank you for contacting me.
+      </div>
+    {% elif error %}
+      <div id="alertBox" class="alert alert-danger custom-alert text-center shadow-lg rounded-3" role="alert">
+        ❌ Sorry, there was an issue sending your message. Please try again later.
+      </div>
+    {% endif %}
+
+    <!-- Contact Form -->
+    <form method="post" class="p-4 border rounded-4 shadow-sm bg-light">
       {% csrf_token %}
       <div class="mb-3">
-        <label class="form-label">Your Name</label>
-        <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+        <label class="form-label fw-semibold">Your Name</label>
+        <input type="text" name="name" class="form-control form-control-lg" placeholder="Enter your name" required>
       </div>
+
       <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your email" required>
       </div>
+
       <div class="mb-3">
-        <label class="form-label">Message</label>
-        <textarea name="message" class="form-control" rows="5" placeholder="Write your message..." required></textarea>
+        <label class="form-label fw-semibold">Message</label>
+        <textarea name="message" class="form-control form-control-lg" rows="5" placeholder="Write your message..." required></textarea>
       </div>
-      <button type="submit" class="btn btn-custom w-100">Send Message</button>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">
+        ✉️ Send Message
+      </button>
     </form>
   </div>
 </section>
+
+<!-- Auto-hide alert after 4 seconds -->
+<script>
+  setTimeout(() => {
+    const alertBox = document.getElementById('alertBox');
+    if (alertBox) {
+      alertBox.classList.add('fade-out');
+      setTimeout(() => alertBox.style.display = 'none', 600); // wait for animation
+    }
+  }, 3500);
+</script>
+
+<!-- Custom Alert Animation Style -->
+<style>
+  .custom-alert {
+    animation: fadeIn 0.4s ease;
+    transition: all 0.5s ease;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13,110,253,.25);
+  }
+
+  .btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #084298;
+    transform: translateY(-2px);
+  }
+</style>
 {% endblock %}
