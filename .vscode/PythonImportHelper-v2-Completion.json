@@ -1,5 +1,29 @@
 [
     {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
         "label": "admin",
         "importPath": "django.contrib",
         "description": "django.contrib",
@@ -21,14 +45,6 @@
         "description": "django.apps",
         "isExtraImport": true,
         "detail": "django.apps",
-        "documentation": {}
-    },
-    {
-        "label": "models",
-        "importPath": "django.db",
-        "description": "django.db",
-        "isExtraImport": true,
-        "detail": "django.db",
         "documentation": {}
     },
     {
@@ -72,11 +88,27 @@
         "documentation": {}
     },
     {
+        "label": "render",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
         "label": "send_mail",
         "importPath": "django.core.mail",
         "description": "django.core.mail",
         "isExtraImport": true,
         "detail": "django.core.mail",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
         "documentation": {}
     },
     {
@@ -113,6 +145,14 @@
         "documentation": {}
     },
     {
+        "label": "static",
+        "importPath": "django.conf.urls.static",
+        "description": "django.conf.urls.static",
+        "isExtraImport": true,
+        "detail": "django.conf.urls.static",
+        "documentation": {}
+    },
+    {
         "label": "get_wsgi_application",
         "importPath": "django.core.wsgi",
         "description": "django.core.wsgi",
@@ -130,6 +170,24 @@
         "documentation": {}
     },
     {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "main.migrations.0001_initial",
+        "description": "main.migrations.0001_initial",
+        "peekOfCode": "class Migration(migrations.Migration):\n    initial = True\n    dependencies = [\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='Project',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('title', models.CharField(max_length=200)),",
+        "detail": "main.migrations.0001_initial",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectAdmin",
+        "kind": 6,
+        "importPath": "main.admin",
+        "description": "main.admin",
+        "peekOfCode": "class ProjectAdmin(admin.ModelAdmin):\n    list_display = ('title', 'technologies')",
+        "detail": "main.admin",
+        "documentation": {}
+    },
+    {
         "label": "MainConfig",
         "kind": 6,
         "importPath": "main.apps",
@@ -139,11 +197,20 @@
         "documentation": {}
     },
     {
+        "label": "Project",
+        "kind": 6,
+        "importPath": "main.models",
+        "description": "main.models",
+        "peekOfCode": "class Project(models.Model):\n    title = models.CharField(max_length=200)\n    description = models.TextField()\n    technologies = models.CharField(max_length=150, blank=True, null=True)\n    image = models.ImageField(upload_to='projects/', blank=True, null=True)\n    def __str__(self):\n        return self.title",
+        "detail": "main.models",
+        "documentation": {}
+    },
+    {
         "label": "urlpatterns",
         "kind": 5,
         "importPath": "main.urls",
         "description": "main.urls",
-        "peekOfCode": "urlpatterns = [\n    path('', views.home, name='home'),\n    path('about/', views.about, name='about'),\n    path('projects/', views.projects, name='projects'),\n    path('contact/', views.contact, name='contact'),\n]",
+        "peekOfCode": "urlpatterns = [\n    path('', views.home, name='home'),\n    path('about/', views.about, name='about'),\n     path('projects/', views.projects, name='projects'),\n    path('contact/', views.contact, name='contact'),\n]",
         "detail": "main.urls",
         "documentation": {}
     },
@@ -152,7 +219,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def home(request):\n    return render(request, 'main/home.html')\ndef about(request):\n    return render(request, 'main/about.html')\ndef projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)",
+        "peekOfCode": "def home(request):\n    return render(request, 'main/home.html')\ndef about(request):\n    return render(request, 'main/about.html')\n# def projects(request):\n#     return render(request, 'main/projects.html')\nfrom django.shortcuts import render\nfrom .models import Project\ndef projects(request):\n    projects = Project.objects.all()",
         "detail": "main.views",
         "documentation": {}
     },
@@ -161,7 +228,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def about(request):\n    return render(request, 'main/about.html')\ndef projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)\n    print(\"this is view\")\n    return render(request, 'main/contact.html')",
+        "peekOfCode": "def about(request):\n    return render(request, 'main/about.html')\n# def projects(request):\n#     return render(request, 'main/projects.html')\nfrom django.shortcuts import render\nfrom .models import Project\ndef projects(request):\n    projects = Project.objects.all()\n    return render(request, 'main/projects.html', {'projects': projects})\ndef contact(request):",
         "detail": "main.views",
         "documentation": {}
     },
@@ -170,7 +237,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def projects(request):\n    return render(request, 'main/projects.html')\ndef contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)\n    print(\"this is view\")\n    return render(request, 'main/contact.html')\ndef contact_view(request):\n    print(\"calling this method for email\")",
+        "peekOfCode": "def projects(request):\n    projects = Project.objects.all()\n    return render(request, 'main/projects.html', {'projects': projects})\ndef contact(request):\n    if request.method == \"POST\":\n        name = request.POST.get('name')\n        email = request.POST.get('email')\n        message = request.POST.get('message')\n        subject = f\"New Contact Message from {name}\"\n        body = f\"\"\"",
         "detail": "main.views",
         "documentation": {}
     },
@@ -179,16 +246,7 @@
         "kind": 2,
         "importPath": "main.views",
         "description": "main.views",
-        "peekOfCode": "def contact(request):\n    if request.method == \"POST\":\n        print('calling the post method')\n        contact_view(request)\n    print(\"this is view\")\n    return render(request, 'main/contact.html')\ndef contact_view(request):\n    print(\"calling this method for email\")\n    if request.method == \"POST\":\n        name = request.POST.get('name')",
-        "detail": "main.views",
-        "documentation": {}
-    },
-    {
-        "label": "contact_view",
-        "kind": 2,
-        "importPath": "main.views",
-        "description": "main.views",
-        "peekOfCode": "def contact_view(request):\n    print(\"calling this method for email\")\n    if request.method == \"POST\":\n        name = request.POST.get('name')\n        email = request.POST.get('email')\n        message = request.POST.get('message')\n        subject = f\"New Contact Message from {name}\"\n        body = f\"\"\"\n        You have received a new message from your portfolio contact form:\n        Name: {name}",
+        "peekOfCode": "def contact(request):\n    if request.method == \"POST\":\n        name = request.POST.get('name')\n        email = request.POST.get('email')\n        message = request.POST.get('message')\n        subject = f\"New Contact Message from {name}\"\n        body = f\"\"\"\n        You have received a new message from your portfolio contact form:\n        Name: {name}\n        Email: {email}",
         "detail": "main.views",
         "documentation": {}
     },
@@ -359,7 +417,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\n# EMAIL SETTINGS\nEMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\n# EMAIL SETTINGS\nEMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -368,7 +426,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'\nEMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -377,7 +435,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "EMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "EMAIL_HOST = 'smtp.gmail.com'\nEMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -386,7 +444,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "EMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "EMAIL_PORT = 587\nEMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -395,7 +453,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "EMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "EMAIL_USE_TLS = True\nEMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -404,7 +462,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "EMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "EMAIL_HOST_USER = 'harisharri143@gmail.com'        # apna Gmail\nEMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -413,7 +471,7 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "EMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "EMAIL_HOST_PASSWORD = 'hoid xjzt ehpw jgdq'       # Gmail App Password (NOT normal password)\nDEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -422,7 +480,25 @@
         "kind": 5,
         "importPath": "portfolio.settings",
         "description": "portfolio.settings",
-        "peekOfCode": "DEFAULT_FROM_EMAIL = EMAIL_HOST_USER",
+        "peekOfCode": "DEFAULT_FROM_EMAIL = EMAIL_HOST_USER\nimport os\nMEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MEDIA_URL",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "MEDIA_URL = '/media/'\nMEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
+        "detail": "portfolio.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MEDIA_ROOT",
+        "kind": 5,
+        "importPath": "portfolio.settings",
+        "description": "portfolio.settings",
+        "peekOfCode": "MEDIA_ROOT = os.path.join(BASE_DIR, 'media')",
         "detail": "portfolio.settings",
         "documentation": {}
     },
@@ -431,7 +507,7 @@
         "kind": 5,
         "importPath": "portfolio.urls",
         "description": "portfolio.urls",
-        "peekOfCode": "urlpatterns = [\n    path('admin/', admin.site.urls),\n    path('', include('main.urls')),\n]",
+        "peekOfCode": "urlpatterns = [\n    path('admin/', admin.site.urls),\n    path('', include('main.urls')),   # your app name (change if different)\n]\n# 👇 Add this at the bottom to serve uploaded images during development\nif settings.DEBUG:\n    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)",
         "detail": "portfolio.urls",
         "documentation": {}
     },
